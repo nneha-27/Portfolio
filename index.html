@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neha Dubey — Python & SQL Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="nav-wrap">
+    <nav>
+      <a href="#" class="logo">ND<span>.</span></a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" class="nav-link">about</a></li>
+          <li><a href="#skills" class="nav-link">skills</a></li>
+          <li><a href="#projects" class="nav-link">projects</a></li>
+          <li><a href="#education" class="nav-link">education</a></li>
+          <li><a href="#contact" class="nav-link">contact</a></li>
+          <li><a href="resume.pdf" download class="nav-link nav-resume">resume</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow"></p>
+        <span class="availability">
+          <span class="availability-dot"></span>
+          Open to internships &amp; full-time roles
+        </span>
+        <h1>Hi, I'm <span class="highlight">Neha Dubey</span></h1>
+        <h2 class="role">I build with <span class="role-cycle" id="roleCycle"></span></h2>
+        <p class="hero-sub">
+          I turn raw data into clear answers — building efficient queries, clean Python
+          applications, and models that hold up outside a notebook.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:dubeyneha026@gmail.com" class="btn btn-primary">Say hello</a>
+          <a href="resume.pdf" download class="btn btn-ghost btn-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download resume
+          </a>
+          <a href="#projects" class="btn btn-ghost">See my work</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <span class="orbit-dot dot-a"></span>
+        <span class="orbit-dot dot-b"></span>
+        <span class="orbit-dot dot-c"></span>
+        <img src="neha.jpeg" alt="Neha Dubey" class="profile-pic">
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" data-reveal>
+      <p class="eyebrow center">01 · about</p>
+      <h2 class="section-title center">A little about me</h2>
+      <p class="about-text">
+        I'm a Computer Science undergraduate specializing in Artificial Intelligence and Machine
+        Learning, with strong foundations in Python, SQL, Microsoft Excel, Power BI, Statistics,
+        Data Analysis, and Web Development. I'm passionate about building scalable software,
+        interactive dashboards, and data-driven solutions — and I'm always looking for the next
+        problem worth solving.
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section" data-reveal>
+      <p class="eyebrow center">02 · skills</p>
+      <h2 class="section-title center">What I work with</h2>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3 class="skill-group-title">Languages</h3>
+          <div class="chip-row">
+            <span class="chip chip-peri">Python</span>
+            <span class="chip chip-peri">SQL</span>
+            <span class="chip chip-peri">HTML</span>
+            <span class="chip chip-peri">CSS</span>
+            <span class="chip chip-peri">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Data Analytics</h3>
+          <div class="chip-row">
+            <span class="chip chip-pink">Microsoft Excel</span>
+            <span class="chip chip-pink">Power BI</span>
+            <span class="chip chip-pink">Statistics</span>
+            <span class="chip chip-pink">Data Cleaning</span>
+            <span class="chip chip-pink">Data Visualization</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Python Libraries</h3>
+          <div class="chip-row">
+            <span class="chip chip-mint">NumPy</span>
+            <span class="chip chip-mint">Pandas</span>
+            <span class="chip chip-mint">Matplotlib</span>
+            <span class="chip chip-mint">Seaborn</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Databases</h3>
+          <div class="chip-row">
+            <span class="chip chip-peri">MySQL</span>
+            <span class="chip chip-peri">Oracle</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Core Concepts</h3>
+          <div class="chip-row">
+            <span class="chip chip-pink">OOP</span>
+            <span class="chip chip-pink">DBMS</span>
+            <span class="chip chip-pink">Machine Learning</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Tools</h3>
+          <div class="chip-row">
+            <span class="chip chip-mint">VS Code</span>
+            <span class="chip chip-mint">Jupyter Notebook</span>
+            <span class="chip chip-mint">Power BI Desktop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section" data-reveal>
+      <p class="eyebrow center">03 · certifications</p>
+      <h2 class="section-title center">Courses &amp; certifications</h2>
+
+      <div class="cert-grid">
+        <div class="cert-card">
+          <p class="cert-name">Python Programming</p>
+          <p class="cert-provider">Udemy</p>
+        </div>
+        <div class="cert-card">
+          <p class="cert-name">SQL (Intermediate)</p>
+          <p class="cert-provider">HackerRank</p>
+        </div>
+        <div class="cert-card">
+          <p class="cert-name">Power BI</p>
+          <p class="cert-provider">SkillCourse</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section" data-reveal>
+      <p class="eyebrow center">04 · projects</p>
+      <h2 class="section-title center">Things I've built</h2>
+
+      <div class="project-list">
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <div class="project-tag tag-mint">Web · Transportation</div>
+            <span class="project-date">Jul 2025 – Apr 2026</span>
+          </div>
+          <h3>TransitIQ — Intelligent Bus Tracking &amp; Management</h3>
+          <p>
+            A web-based intelligent transportation system for real-time bus tracking and online
+            ticket booking, unifying passenger, driver, and administrative management on one
+            platform.
+          </p>
+          <ul class="project-points">
+            <li>Real-time bus tracking with live location updates</li>
+            <li>Online ticket booking built into the same platform</li>
+            <li>Unified dashboard for passengers, drivers, and admins</li>
+            <li>Centralized management to improve commuter experience</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/nextgenIntern/NMMT.git" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.02 10.02 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              View code
+            </a>
+            <a href="https://irjiet.com/article_file/IRJIET1040081775809780.pdf" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6M9 9h1"/></svg>
+              Research paper
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <div class="project-tag tag-peri">AI · IoT · Accessibility</div>
+            <span class="project-date">Jan 2025 – Apr 2025</span>
+          </div>
+          <h3>Drishti Vaani — Blind Assistance App</h3>
+          <p>
+            An AI-powered assistance system that helps visually impaired users navigate
+            more independently, combining real-time object detection, scene recognition,
+            and obstacle detection with audio feedback.
+          </p>
+          <ul class="project-points">
+            <li>TensorFlow Lite and MobileNet SSD for object and scene recognition</li>
+            <li>Computer vision and deep learning for real-time detection</li>
+            <li>Arduino-based ultrasonic sensors for obstacle detection</li>
+            <li>Flutter app with voice-guided navigation and audio feedback</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/git-shinde/DRISHTI-VAANI---BLIND-ASSISTANCE-SYSTEM-.git" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.02 10.02 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              View code
+            </a>
+            <a href="https://irjiet.com/article_file/IRJIET9040051744032337.pdf" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6M9 9h1"/></svg>
+              Research paper
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <div class="project-tag tag-pink">Python · Systems</div>
+            <span class="project-date">Jul 2024 – Nov 2024</span>
+          </div>
+          <h3>Parking Management System — GUI-based Interface</h3>
+          <p>
+            A Python GUI-based vehicle management system for efficient registration,
+            maintenance tracking, and inventory management.
+          </p>
+          <ul class="project-points">
+            <li>CRUD operations for efficient record management</li>
+            <li>Inventory management built into the same interface</li>
+            <li>Automated report generation for accuracy and speed</li>
+            <li>Focused on cutting cost and improving service delivery</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/git-shinde/VEHICLE-PARKING-MANAGEMENT-SYSTEM.git" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.02 10.02 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              View code
+            </a>
+            <a href="https://irjiet.com/article_file/1713945059_32c08ba74e_8_irjiet.pdf" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6M9 9h1"/></svg>
+              Research paper
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <div class="project-tag tag-mint">Embedded · Safety</div>
+            <span class="project-date">Jan 2024 - May 2024</span>
+          </div>
+          <h3>Arduino-Based Fire Fighting Robot</h3>
+          <p>
+            A fire-fighting robot that detects and extinguishes fires autonomously,
+            built around flame, temperature, and gas sensors with a built-in water
+            spraying system.
+          </p>
+          <ul class="project-points">
+            <li>Flame, temperature, and gas sensors for layered fire detection</li>
+            <li>ESP8266 + Blynk IoT for real-time mobile alerts</li>
+            <li>Obstacle avoidance for safe navigation</li>
+            <li>Fast response across detection and extinguishing tasks</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/git-shinde/ARDUINO-BASED-FIRE-FIGHTING-ROBOT.git" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.02 10.02 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              View code
+            </a>
+            <a href="https://www.irjmets.com/uploadedfiles/paper/issue_10_october_2024/62275/final/fin_irjmets1728841708.pdf" class="project-link" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6M9 9h1"/></svg>
+              Research paper
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section" data-reveal>
+      <p class="eyebrow center">05 · education</p>
+      <h2 class="section-title center">Education</h2>
+
+      <div class="edu-list">
+        <div class="edu-card edu-card-featured">
+          <div class="edu-card-main">
+            <p class="edu-degree">Bachelor of Engineering — CSE (AI &amp; ML)</p>
+            <p class="edu-place">Smt. Indira Gandhi College of Engineering, Ghansoli</p>
+            <p class="edu-achieve">GPA 9.86 · Top 3 in class · Runner-up, national-level technical paper presentation</p>
+          </div>
+          <p class="edu-meta">2022 – 2026</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-main">
+            <p class="edu-degree">Higher Secondary Certificate (HSC) — Maharashtra Board</p>
+            <p class="edu-place">Smt. CHM College, Ulhasnagar</p>
+          </div>
+          <p class="edu-meta">87% · 2019 – 2021</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" data-reveal>
+      <p class="eyebrow center">06 · contact</p>
+      <h2 class="section-title center">Let's work together</h2>
+      <p class="about-text center">
+        Have a role, project, or just want to talk data? My inbox is open.
+      </p>
+
+      <div class="contact-grid">
+        <a href="mailto:dubeyneha026@gmail.com" class="contact-card">
+          <p class="contact-label">Email</p>
+          <p class="contact-value">dubeyneha026@gmail.com</p>
+        </a>
+        <a href="tel:8655722536" class="contact-card">
+          <p class="contact-label">Phone</p>
+          <p class="contact-value">+91 8655722536</p>
+        </a>
+        <a href="https://linkedin.com/in/neha-dubey-7a4648301" target="_blank" class="contact-card">
+          <p class="contact-label">LinkedIn</p>
+          <p class="contact-value">neha-dubey-7a4648301</p>
+        </a>
+        <a href="https://github.com/nneha-27" target="_blank" class="contact-card">
+          <p class="contact-label">GitHub</p>
+          <p class="contact-value">nneha-27</p>
+        </a>
+        <div class="contact-card contact-card-static">
+          <p class="contact-label">Location</p>
+          <p class="contact-value">Kalyan, Maharashtra</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Neha Dubey — built with skills.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
