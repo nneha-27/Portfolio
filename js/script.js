@@ -9,6 +9,7 @@ function updateProgress() {
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
   progressBar.style.width = percent + "%";
+  document.querySelector(".nav-wrap")?.classList.toggle("scrolled", scrollTop > 10);
 }
 
 window.addEventListener("scroll", updateProgress);
@@ -95,7 +96,7 @@ document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observ
 /* ============================================
    HERO ROLE TYPEWRITER
    ============================================ */
-const roles = ["Python", "SQL", "Power BI", "Machine Learning"];
+const roles = ["Python", "FastAPI", "PostgreSQL", "REST APIs", "Machine Learning", "Generative AI", "RAG & LLMs"];
 const roleEl = document.getElementById("roleCycle");
 let roleIndex = 0;
 let charPos = 0;
@@ -141,4 +142,43 @@ document.querySelectorAll(".project-card").forEach((card) => {
   card.addEventListener("mouseleave", () => {
     card.style.transform = "";
   });
+});
+
+/* ============================================
+   HERO PARALLAX (photo and cards drift with the mouse)
+   ============================================ */
+const heroVisual = document.getElementById("heroVisual");
+const hero = document.querySelector(".hero");
+
+if (heroVisual && hero) {
+  hero.addEventListener("mousemove", (e) => {
+    const rect = heroVisual.getBoundingClientRect();
+    const x = (e.clientX - (rect.left + rect.width / 2)) / window.innerWidth;
+    const y = (e.clientY - (rect.top + rect.height / 2)) / window.innerHeight;
+    heroVisual.style.setProperty("--px", (x * 2).toFixed(3));
+    heroVisual.style.setProperty("--py", (y * 2).toFixed(3));
+  });
+  hero.addEventListener("mouseleave", () => {
+    heroVisual.style.setProperty("--px", 0);
+    heroVisual.style.setProperty("--py", 0);
+  });
+}
+
+/* ============================================
+   CURSOR SPOTLIGHT ON CARDS
+   ============================================ */
+document.querySelectorAll(".project-card, .skill-group, .cert-card, .contact-card").forEach((card) => {
+  card.classList.add("spot");
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+});
+
+/* ============================================
+   STAGGERED CHIP INDEX
+   ============================================ */
+document.querySelectorAll(".chip-row").forEach((row) => {
+  row.querySelectorAll(".chip").forEach((chip, i) => chip.style.setProperty("--i", i));
 });

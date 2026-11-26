@@ -83,6 +83,11 @@ img { max-width: 100%; display: block; }
   background: var(--nav-backdrop);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-tint);
+  transition: box-shadow 0.3s ease;
+}
+
+.nav-wrap.scrolled {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 nav {
@@ -292,6 +297,16 @@ nav {
   font-style: italic;
   font-weight: 500;
   position: relative;
+  background: linear-gradient(90deg, var(--pink-deep), var(--peri-deep), var(--pink-deep));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
 }
 
 .role {
@@ -335,6 +350,25 @@ nav {
 .btn-primary {
   background: var(--ink);
   color: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* light sweep across the button on hover */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover::after {
+  left: 130%;
 }
 
 .btn-primary:hover {
@@ -355,17 +389,12 @@ nav {
 
 /* HERO VISUAL */
 .hero-visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-visual {
+  --r: 190px; /* orbit radius */
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 340px;
+  min-height: 440px;
   animation: fade-up 0.7s ease 0.2s both;
 }
 
@@ -405,38 +434,81 @@ nav {
   50%      { transform: translate(14px, -18px) scale(1.05); }
 }
 
-.orbit-dot {
+/* dashed orbit ring with tech badges riding on it */
+.orbit {
   position: absolute;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1.5px dashed var(--border-strong);
   border-radius: 50%;
-  animation: float 4s ease-in-out infinite;
+  animation: spin 28s linear infinite;
+  z-index: 1;
 }
 
-.dot-a {
-  width: 16px;
-  height: 16px;
-  background: var(--mint-deep);
-  top: 12%;
-  right: 20%;
-  animation-delay: -0.5s;
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a)));
 }
 
-.dot-b {
-  width: 12px;
-  height: 12px;
-  background: var(--pink-deep);
-  bottom: 18%;
-  left: 10%;
-  animation-delay: -2s;
+/* counter-spin so the labels stay upright while the ring turns */
+.orbit-badge {
+  display: inline-block;
+  translate: -50% -50%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  animation: spin 28s linear infinite reverse;
 }
 
-.dot-c {
-  width: 9px;
-  height: 9px;
-  background: var(--peri-deep);
-  top: 45%;
-  right: 4%;
-  animation-delay: -3.2s;
+/* photo in a slowly morphing frame with a gradient border */
+.photo-frame {
+  position: relative;
+  z-index: 2;
+  width: 270px;
+  height: 270px;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--pink-deep), var(--peri), var(--pink));
+  border-radius: 62% 38% 55% 45% / 48% 45% 55% 52%;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+  animation: pop-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both, morph 9s ease-in-out infinite;
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 10px);
+  transition: translate 0.3s ease-out;
 }
+
+/* glass cards floating next to the photo */
+.float-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  background: var(--nav-backdrop);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  animation: float 5s ease-in-out infinite;
+  translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -18px);
+  transition: translate 0.3s ease-out;
+}
+
+.float-card strong { color: var(--pink-deep); }
+
+.card-gpa { bottom: 8%; right: 0; animation-delay: -2.5s; }
+
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
@@ -455,15 +527,15 @@ nav {
 }
 
 .profile-pic {
-  position: relative;
-  z-index: 1;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border: 6px solid var(--bg-panel);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
-  animation: pop-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  object-position: center 25%; /* portrait photo: keep the face in the frame */
+  border-radius: inherit;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes pop-in {
@@ -552,9 +624,10 @@ nav {
   animation: card-in 0.6s ease forwards;
 }
 
+/* uses `translate`, not `transform`, so the fill doesn't block hover transforms */
 @keyframes card-in {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 24px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 
 .skill-group:nth-child(1), .cert-card:nth-child(1), .project-card:nth-child(1), .edu-card:nth-child(1), .contact-card:nth-child(1) { animation-delay: 0.05s; }
@@ -563,6 +636,24 @@ nav {
 .skill-group:nth-child(4), .cert-card:nth-child(4), .project-card:nth-child(4), .edu-card:nth-child(4), .contact-card:nth-child(4) { animation-delay: 0.35s; }
 .skill-group:nth-child(5) { animation-delay: 0.45s; }
 .skill-group:nth-child(6) { animation-delay: 0.55s; }
+.skill-group:nth-child(7) { animation-delay: 0.65s; }
+.skill-group:nth-child(8) { animation-delay: 0.75s; }
+
+/* chips pop in one by one after their group appears */
+[data-reveal].show .chip {
+  animation: chip-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 45ms);
+}
+
+@keyframes chip-in {
+  from { opacity: 0; translate: 0 8px; scale: 0.85; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* cursor-following glow (position set in script.js) */
+.spot:hover {
+  background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 109, 37, 0.13), transparent 60%);
+}
 
 /* ============================================
    SKILLS
@@ -759,6 +850,59 @@ nav {
 }
 
 /* ============================================
+   EXPERIENCE TIMELINE
+   ============================================ */
+.timeline {
+  position: relative;
+  padding-left: 36px;
+}
+
+/* the line draws itself downward when the section is revealed */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--pink-deep), var(--peri-deep));
+  border-radius: 2px;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.2s ease 0.3s;
+}
+
+[data-reveal].show .timeline::before {
+  transform: scaleY(1);
+}
+
+.timeline .project-card {
+  position: relative;
+}
+
+.timeline .project-card::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 38px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  border: 3px solid var(--bg);
+}
+
+/* current role gets a pulsing dot */
+.timeline .project-card:first-child::before {
+  animation: ring 2s ease-out infinite;
+}
+
+@keyframes ring {
+  0%   { box-shadow: 0 0 0 0 rgba(212, 109, 37, 0.5); }
+  100% { box-shadow: 0 0 0 12px rgba(212, 109, 37, 0); }
+}
+
+/* ============================================
    EDUCATION
    ============================================ */
 .edu-list {
@@ -901,7 +1045,11 @@ footer {
 
   .nav-link { padding: 12px 10px; }
 
-  .hero-visual { margin-top: 20px; }
+  .hero-visual { margin-top: 20px; --r: 140px; min-height: 340px; }
+  .photo-frame { width: 200px; height: 200px; }
+  .orbit-badge { font-size: 11px; padding: 4px 9px; }
+  .float-card { font-size: 11px; padding: 8px 11px; }
+  .card-gpa { bottom: 0; right: 0; }
 
   .skills-grid,
   .cert-grid,
@@ -912,4 +1060,18 @@ footer {
   .section { padding: 50px 22px; }
 
   .project-card { padding: 26px; }
+
+  .timeline { padding-left: 28px; }
+  .timeline::before { left: 6px; }
+  .timeline .project-card::before { left: -29px; top: 30px; }
+}
+
+/* respect users who turn off motion in their OS */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
 }
